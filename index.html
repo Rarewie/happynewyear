@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Новым 2027 Годом! — Пряничная деревушка</title>
+  <!-- Подключение шрифтов Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS для удобной адаптивной сетки и отступов -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --gold: #ffd97d;
+      --gold-deep: #f4a261;
+      --warm-glow: rgba(255, 209, 102, 0.55);
+      --glass-bg: rgba(15, 23, 42, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Nunito', sans-serif;
+      color: #f8fafc;
+      overflow-x: hidden;
+      background: #060b19;
+    }
+
+    /* Глубокий ночной зимний фон с северным сиянием */
+    .winter-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(16, 185, 129, 0.18), transparent 48%),
+        radial-gradient(ellipse at 80% 15%, rgba(139, 92, 246, 0.22), transparent 50%),
+        radial-gradient(ellipse at 50% 85%, rgba(244, 162, 97, 0.12), transparent 55%),
+        linear-gradient(180deg, #050814 0%, #0b1630 42%, #13223f 76%, #182b3a 100%);
+      overflow: hidden;
+    }
+
+    /* Анимированные волны северного сияния */
+    .aurora {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 60% 25% at 30% 20%, rgba(52, 211, 153, 0.22), transparent 70%),
+        radial-gradient(ellipse 55% 22% at 70% 25%, rgba(167, 139, 250, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 20% at 50% 18%, rgba(56, 189, 248, 0.16), transparent 70%);
+      filter: blur(42px);
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(-3%, -2%) scale(1); opacity: 0.7; }
+      50% { transform: translate(2%, 2%) scale(1.06); opacity: 0.95; }
+      100% { transform: translate(4%, -1%) scale(1.02); opacity: 0.75; }
+    }
+
+    /* Канвас для звезд, снега и праздничных искорок */
+    #snowCanvas, #sparkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 2; }
+    #sparkCanvas { z-index: 60; }
+
+    /* Верхняя гирлянда */
+    .garland-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0 8px;
+      height: 46px;
+    }
+    .garland-wire {
+      position: absolute;
+      top: -14px;
+      left: -10px;
+      right: -10px;
+      height: 36px;
+      border-bottom: 2px solid rgba(148, 163, 184, 0.4);
+      border-radius: 0 0 50% 50%;
+    }
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 12px;
+      position: relative;
+      animation: twinkle 2.2s infinite ease-in-out;
+      box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #334155;
+      border-radius: 2px;
+    }
+    .bulb:nth-child(even) { animation-delay: 0.7s; margin-top: 16px; }
+    .bulb:nth-child(3n) { animation-delay: 1.3s; margin-top: 14px; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Основной контент */
+    .scene-container {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Сказочный заголовок */
+    .hero-title {
+      font-family: 'Marck Script', cursive;
+      color: #fff6d6;
+      text-shadow:
+        0 0 12px rgba(255, 217, 125, 0.75),
+        0 0 28px rgba(244, 162, 97, 0.5),
+        0 4px 12px rgba(0, 0, 0, 0.55);
+      animation: titleGlow 3.5s ease-in-out infinite alternate;
+    }
+    @keyframes titleGlow {
+      from { text-shadow: 0 0 10px rgba(255, 217, 125, 0.6), 0 0 22px rgba(244, 162, 97, 0.35), 0 4px 12px rgba(0,0,0,0.5); }
+      to { text-shadow: 0 0 18px rgba(255, 232, 163, 0.95), 0 0 38px rgba(244, 162, 97, 0.65), 0 4px 12px rgba(0,0,0,0.5); }
+    }
+
+    /* Карточка пряничного домика */
+    .house-card {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 10px 18px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(15, 23, 42, 0.38) 100%);
+      border: 1px solid rgba(255, 217, 125, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+      user-select: none;
+    }
+
+    .house-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 217, 125, 0.35), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .house-card:hover, .house-card:focus-visible {
+      transform: translateY(-10px) scale(1.045);
+      border-color: rgba(255, 217, 125, 0.65);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(255, 209, 102, 0.28);
+      background: linear-gradient(180deg, rgba(255, 245, 214, 0.12) 0%, rgba(15, 23, 42, 0.5) 100%);
+      outline: none;
+    }
+
+    .house-card:hover::before {
+      opacity: 1;
+    }
+
+    .house-card:hover .house-svg-wrap {
+      animation: gentleSway 1.6s ease-in-out infinite alternate;
+    }
+
+    .house-card:hover .window-glow {
+      filter: drop-shadow(0 0 10px #ffd166) drop-shadow(0 0 18px #f59e0b);
+      opacity: 1;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-1.5deg) scale(1.02); }
+      100% { transform: rotate(1.5deg) scale(1.04); }
+    }
+
+    /* Анимация дымка из трубы */
+    .smoke-puff {
+      animation: smokeRise 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .smoke-puff.p2 { animation-delay: 1s; }
+    .smoke-puff.p3 { animation-delay: 2s; }
+
+    @keyframes smokeRise {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0.75; }
+      60% { transform: translate(5px, -12px) scale(1.15); opacity: 0.45; }
+      100% { transform: translate(10px, -22px) scale(1.45); opacity: 0; }
+    }
+
+    /* Именная табличка под домиком */
+    .name-plate {
+      margin-top: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #5c2d16 0%, #8c4a24 50%, #5c2d16 100%);
+      border: 2px solid #ffd97d;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.28);
+      color: #fff6dc;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .house-card:hover .name-plate {
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45), 0 0 14px rgba(255,217,125,0.45);
+    }
+
+    .role-tag {
+      font-size: 0.75rem;
+      color: #fde68a;
+      opacity: 0.85;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Кнопка звука */
+    .sound-btn {
+      position: fixed;
+      top: 52px;
+      right: 16px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 217, 125, 0.45);
+      color: #fef3c7;
+      font-size: 0.85rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .sound-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: #ffd97d;
+      transform: translateY(-2px);
+    }
+
+    /* Модальная открытка */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 9, 24, 0.74);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .greeting-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 30px;
+      padding: 36px 28px 28px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 217, 125, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(52, 211, 153, 0.14), transparent 48%),
+        rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(255, 217, 125, 0.65);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(255, 209, 102, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transform: scale(0.84) translateY(28px);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .modal-backdrop.open .greeting-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Угловые снежинки и декор */
+    .corner-decor {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.7;
+      pointer-events: none;
+      user-select: none;
+    }
+    .corner-tl { top: 14px; left: 16px; }
+    .corner-tr { top: 14px; right: 16px; }
+    .corner-bl { bottom: 14px; left: 16px; }
+    .corner-br { bottom: 14px; right: 16px; }
+
+    .card-title {
+      font-family: 'Marck Script', cursive;
+      color: #ffe9a8;
+      text-shadow: 0 0 16px rgba(255, 217, 125, 0.55);
+    }
+
+    .card-text {
+      color: #f1f5f9;
+      line-height: 1.75;
+      font-size: 1.05rem;
+      animation: fadeUpText 0.7s ease forwards;
+    }
+
+    @keyframes fadeUpText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #2c1406;
+      background: linear-gradient(135deg, #ffe9a8 0%, #f5b942 50%, #e69530 100%);
+      border: 1px solid #fff3cc;
+      box-shadow: 0 8px 20px rgba(245, 185, 66, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(245, 185, 66, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fef3c7;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 217, 125, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Нижний снежный холм */
+    .snow-hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+      .greeting-card { padding: 30px 20px 22px; }
+      .card-text { font-size: 0.98rem; line-height: 1.65; }
+      .sound-btn { top: 48px; right: 12px; padding: 7px 12px; font-size: 0.78rem; }
+      .name-plate { font-size: 0.88rem; padding: 5px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Фон с северным сиянием -->
+  <div class="winter-bg">
+    <div class="aurora"></div>
+  </div>
+
+  <!-- Снежные холмы на горизонте -->
+  <svg class="snow-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 C220,30 420,130 680,85 C960,35 1180,120 1440,65 L1440,160 L0,160 Z" fill="rgba(226, 232, 240, 0.14)"/>
+    <path d="M0,120 C260,70 500,150 820,105 C1100,65 1280,135 1440,105 L1440,160 L0,160 Z" fill="rgba(241, 245, 249, 0.22)"/>
+  </svg>
+
+  <!-- Канвас для звезд и снегопада -->
+  <canvas id="snowCanvas"></canvas>
+  <!-- Канвас для золотых искорок и салюта -->
+  <canvas id="sparkCanvas"></canvas>
+
+  <!-- Верхняя гирлянда -->
+  <div class="garland-wrap" id="garland" aria-hidden="true">
+    <div class="garland-wire"></div>
+  </div>
+
+  <!-- Кнопка звука (перезвон колокольчиков) -->
+  <button id="soundToggle" class="sound-btn" aria-label="Включить или выключить звук колокольчиков">
+    <span id="soundIcon">🔔</span>
+    <span id="soundText">Звук: Вкл</span>
+  </button>
+
+  <!-- Главная сцена -->
+  <main class="scene-container min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-10 pt-20 pb-14">
+    <header class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl leading-tight mb-4">
+        С Новым 2027 Годом!
+      </h1>
+      <p class="text-slate-100/90 text-base sm:text-lg md:text-xl font-semibold drop-shadow">
+        Выбери свой пряничный домик, чтобы открыть новогоднее поздравление
+      </p>
+    </header>
+
+    <!-- Сетка из 8 пряничных домиков -->
+    <section id="villageGrid" class="w-full max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 lg:gap-7"></section>
+
+    <footer class="mt-12 text-center text-amber-100/70 text-xs sm:text-sm font-semibold">
+      Сделано с любовью и новогодним теплом 🎄❄️
+    </footer>
+  </main>
+
+  <!-- Модальная карточка поздравления -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="greeting-card" id="greetingCard">
+      <div class="corner-decor corner-tl">❄️</div>
+      <div class="corner-decor corner-tr">🎄</div>
+      <div class="corner-decor corner-bl">✨</div>
+      <div class="corner-decor corner-br">❄️</div>
+
+      <div class="text-center mb-5">
+        <div id="modalBadge" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-300/15 border-2 border-amber-300/60 text-3xl mb-3 shadow-lg">
+          🎁
+        </div>
+        <div id="modalSubtitle" class="text-amber-300 text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-1"></div>
+        <h2 id="modalTitle" class="card-title text-4xl sm:text-5xl leading-tight"></h2>
+      </div>
+
+      <div class="w-24 h-0.5 mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-300/80 to-transparent"></div>
+
+      <div id="modalMessage" class="card-text text-center sm:text-left px-1 sm:px-2 mb-7"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="fireworkBtn" class="btn-secondary w-full sm:w-auto">
+          <span>🎆</span>
+          <span>Запустить искры</span>
+        </button>
+        <button id="closeModalBtn" class="btn-primary w-full sm:w-auto">
+          <span>🏠</span>
+          <span>Вернуться к домикам</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Данные для 8 пряничных домиков и персональных поздравлений
+    // =========================================================================
+    const familyHouses = [
+      {
+        id: 'mama',
+        name: 'Мама',
+        role: 'Мамочка',
+        badge: '👑',
+        subtitle: 'Самому родному человеку',
+        greetingTitle: 'Любимая мама!',
+        wall: '#b86b35',
+        roof: '#7a2e2e',
+        icing: '#fff8ec',
+        door: '#4a1d1f',
+        accent: '#f59e0b',
+        message: [
+          'Привет Мам, с Новым годом! Пусть в новом году у тебя будет побольше спокойных, радостных дней, крепкого здоровья и поводов для улыбки. Спасибо за твою заботу, тепло и поддержку в этом году — пусть новый принесёт только хорошее!'
+        ]
+      },
+      {
+        id: 'papa',
+        name: 'Папа',
+        role: 'Папочка',
+        badge: '🌲',
+        subtitle: 'С уважением и любовью',
+        greetingTitle: 'Любимый папа!',
+        wall: '#8f5229',
+        roof: '#274c3f',
+        icing: '#fefce8',
+        door: '#3b2416',
+        accent: '#34d399',
+        message: [
+          'Привет Папа, поздравляю с Новым годом! Желаю, чтобы сил и здоровья хватало на всё задуманное, а дела шли легко и без лишней суеты. Пусть в новом году будет больше времени на отдых, приятных встреч и хороших новостей!'
+        ]
+      },
+      {
+        id: 'brat',
+        name: 'Брат',
+        role: 'Миша',
+        badge: '🌟',
+        subtitle: 'С новогодним теплом',
+        greetingTitle: 'Дорогой брат Миша!',
+        wall: '#b06430',
+        roof: '#1e4e68',
+        icing: '#e0f2fe',
+        door: '#0f2f44',
+        accent: '#38bdf8',
+        message: [
+          'Миша, привет! Хочу поздравить тебя с Новым годом. Желаю тебе счастья, крепкого здоровья и удачи в наступающем году. Спасибо тебе за этот год!'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. Генерация гирлянды в верхней части экрана
+    // =========================================================================
+    function buildGarland() {
+      const garland = document.getElementById('garland');
+      const colors = ['#ffd166', '#ff6b6b', '#4ade80', '#60a5fa', '#f472b6', '#fbbf24'];
+      const count = Math.max(12, Math.floor(window.innerWidth / 72));
+      // Удаляем старые лампочки, сохраняя провод
+      garland.querySelectorAll('.bulb').forEach(b => b.remove());
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        const color = colors[i % colors.length];
+        bulb.style.backgroundColor = color;
+        bulb.style.color = color;
+        bulb.style.animationDuration = `${1.8 + (i % 4) * 0.45}s`;
+        garland.appendChild(bulb);
+      }
+    }
+
+    // =========================================================================
+    // 3. Отрисовка уникального SVG пряничного домика
+    // =========================================================================
+    function createHouseSVG(h, idx) {
+      const gradId = `winGrad-${h.id}`;
+      return `
+        <svg viewBox="0 0 180 175" class="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 overflow-visible" aria-hidden="true">
+          <defs>
+            <radialGradient id="${gradId}" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#fff8c4" />
+              <stop offset="65%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </radialGradient>
+          </defs>
+
+          <!-- Дымок из трубы -->
+          <circle class="smoke-puff" cx="128" cy="24" r="6" fill="rgba(255,255,255,0.65)" />
+          <circle class="smoke-puff p2" cx="134" cy="18" r="5" fill="rgba(255,255,255,0.5)" />
+          <circle class="smoke-puff p3" cx="129" cy="14" r="4.5" fill="rgba(255,255,255,0.4)" />
+
+          <!-- Труба -->
+          <rect x="116" y="34" width="22" height="32" rx="4" fill="#7c2d12" stroke="${h.icing}" stroke-width="2" />
+          <path d="M113,34 Q127,26 141,34 Q138,42 127,39 Q116,42 113,34 Z" fill="${h.icing}" />
+
+          <!-- Маленькая ёлочка слева -->
+          <g transform="translate(8, 102)">
+            <rect x="13" y="42" width="6" height="12" fill="#5c2d16" />
+            <polygon points="16,4 2,26 30,26" fill="#15803d" />
+            <polygon points="16,16 0,44 32,44" fill="#166534" />
+            <circle cx="16" cy="4" r="3" fill="#fde047" />
+            <circle cx="11" cy="22" r="2.2" fill="#f87171" />
+            <circle cx="21" cy="34" r="2.2" fill="#fbbf24" />
+            <path d="M9,20 Q16,25 23,20" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- Основной корпус домика -->
+          <rect x="34" y="84" width="112" height="72" rx="8" fill="${h.wall}" stroke="rgba(255,248,236,0.45)" stroke-width="2" />
+
+          <!-- Леденцовые колонны по бокам -->
+          <rect x="34" y="84" width="10" height="72" rx="4" fill="#fff8ec" />
+          <path d="M34,94 L44,104 M34,112 L44,122 M34,130 L44,140 M34,148 L44,154" stroke="#ef4444" stroke-width="3.5" />
+          <rect x="136" y="84" width="10" height="72" rx="4" fill="#fff8ec" />
+          <path d="M136,94 L146,104 M136,112 L146,122 M136,130 L146,140 M136,148 L146,154" stroke="${h.accent}" stroke-width="3.5" />
+
+          <!-- Крыша -->
+          <polygon points="20,90 90,30 160,90" fill="${h.roof}" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+
+          <!-- Густая белая глазурь и сосульки на крыше -->
+          <path d="M18,90 Q35,76 50,86 Q64,98 76,84 Q90,72 104,84 Q118,98 132,86 Q146,76 162,90 L90,26 Z" fill="${h.icing}" />
+          <path d="M22,90 Q30,104 38,91 Q46,102 54,90 Q62,107 70,91 Q80,100 90,91 Q100,103 110,91 Q120,106 130,91 Q140,102 150,91 Q156,100 160,90" fill="none" stroke="${h.icing}" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Цветные драже на крыше -->
+          <circle cx="90" cy="48" r="4" fill="${h.accent}" />
+          <circle cx="72" cy="64" r="3.5" fill="#fb7185" />
+          <circle cx="108" cy="64" r="3.5" fill="#34d399" />
+          <circle cx="58" cy="76" r="3" fill="#fde047" />
+          <circle cx="122" cy="76" r="3" fill="#60a5fa" />
+
+          <!-- Дверь -->
+          <path d="M74,156 L74,122 A16,16 0 0,1 106,122 L106,156 Z" fill="${h.door}" stroke="${h.icing}" stroke-width="3" />
+          <circle cx="98" cy="138" r="2.8" fill="#ffd166" />
+          <!-- Рождественский венок на двери -->
+          <circle cx="90" cy="126" r="7" fill="none" stroke="#22c55e" stroke-width="3.5" />
+          <circle cx="90" cy="119" r="2.2" fill="#ef4444" />
+
+          <!-- Светящиеся теплые окошки -->
+          <g class="window-glow" style="transition: filter 0.35s ease; filter: drop-shadow(0 0 6px rgba(255,209,102,0.65));">
+            <rect x="49" y="106" width="18" height="22" rx="4" fill="url(#${gradId})" stroke="${h.icing}" stroke-width="2.5" />
+            <line x1="58" y1="106" x2="58" y2="128" stroke="#7c2d12" stroke-width="1.6" />
+            <line x1="49" y1="117" x2="67" y2="117" stroke="#7c2d12" stroke-width="1.6" />
+
+            <rect x="113" y="106" width="18" height="22" rx="4" fill="url(#${gradId})" stroke="${h.icing}" stroke-width="2.5" />
+            <line x1="122" y1="106" x2="122" y2="128" stroke="#7c2d12" stroke-width="1.6" />
+            <line x1="113" y1="117" x2="131" y2="117" stroke="#7c2d12" stroke-width="1.6" />
+
+            <!-- Чердачное круглое окошко -->
+            <circle cx="90" cy="70" r="8" fill="url(#${gradId})" stroke="${h.icing}" stroke-width="2" />
+          </g>
+
+          <!-- Маленький леденец-трость справа -->
+          <g transform="translate(151, 114)">
+            <path d="M8,40 L8,14 A7,7 0 0,1 22,14" fill="none" stroke="#fff8ec" stroke-width="5" stroke-linecap="round" />
+            <path d="M8,36 L8,14 A7,7 0 0,1 22,14" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="round" />
+          </g>
+
+          <!-- Сугробы у основания -->
+          <ellipse cx="90" cy="158" rx="74" ry="11" fill="rgba(248, 250, 252, 0.92)" />
+          <ellipse cx="48" cy="156" rx="26" ry="7" fill="#ffffff" />
+          <ellipse cx="132" cy="156" rx="28" ry="8" fill="#ffffff" />
+        </svg>
+      `;
+    }
+
+    // Отрисовка сетки домиков
+    function renderVillage() {
+      const grid = document.getElementById('villageGrid');
+      grid.innerHTML = '';
+      familyHouses.forEach((h, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'house-card';
+        card.setAttribute('aria-label', `Открыть поздравление для ${h.name}`);
+        card.innerHTML = `
+          <div class="house-svg-wrap">
+            ${createHouseSVG(h, idx)}
+          </div>
+          <div class="name-plate">${h.name}</div>
+          <div class="role-tag">${h.role}</div>
+        `;
+        card.addEventListener('click', (e) => {
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          openGreeting(h, cx, cy);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. Web Audio API — нежный зимний перезвон колокольчиков
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = [659.25, 880, 1046.5, 1318.5]; // Нежный зимний аккорд
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.085);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.085 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.9);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.085);
+          osc.stop(now + i * 0.085 + 0.95);
+        });
+      } catch (err) {
+        // Игнорируем ограничения автовоспроизведения
+      }
+    }
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔔' : '🔕';
+      document.getElementById('soundText').textContent = soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
+      if (soundEnabled) playChime();
+    });
+
+    // =========================================================================
+    // 5. Модальная карточка поздравления
+    // =========================================================================
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const fireworkBtn = document.getElementById('fireworkBtn');
+
+    function openGreeting(person, originX, originY) {
+      playChime();
+      burstSparks(originX || window.innerWidth / 2, originY || window.innerHeight / 2, 55);
+
+      document.getElementById('modalBadge').textContent = person.badge;
+      document.getElementById('modalSubtitle').textContent = person.subtitle;
+      document.getElementById('modalTitle').textContent = person.greetingTitle;
+
+      const msgContainer = document.getElementById('modalMessage');
+      msgContainer.innerHTML = person.message
+        .map(p => `<p class="mb-3 last:mb-0">${p}</p>`)
+        .join('');
+
+      modalBackdrop.classList.add('open');
+
+      // Дополнительный мягкий салют вокруг открытки
+      setTimeout(() => {
+        burstSparks(window.innerWidth * 0.28, window.innerHeight * 0.35, 32);
+        burstSparks(window.innerWidth * 0.72, window.innerHeight * 0.35, 32);
+      }, 280);
+    }
+
+    function closeGreeting() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeGreeting);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeGreeting();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGreeting();
+    });
+    fireworkBtn.addEventListener('click', () => {
+      playChime();
+      burstSparks(window.innerWidth * 0.3, window.innerHeight * 0.3, 45);
+      burstSparks(window.innerWidth * 0.7, window.innerHeight * 0.3, 45);
+      burstSparks(window.innerWidth * 0.5, window.innerHeight * 0.5, 50);
+    });
+
+    // =========================================================================
+    // 6. Canvas: Снегопад и мерцающие звезды + салют из искорок
+    // =========================================================================
+    const snowCanvas = document.getElementById('snowCanvas');
+    const sCtx = snowCanvas.getContext('2d');
+    const sparkCanvas = document.getElementById('sparkCanvas');
+    const pCtx = sparkCanvas.getContext('2d');
+
+    let snowflakes = [];
+    let stars = [];
+    let sparks = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = sparkCanvas.width = window.innerWidth;
+      snowCanvas.height = sparkCanvas.height = window.innerHeight;
+      initStarsAndSnow();
+    }
+
+    function initStarsAndSnow() {
+      const w = snowCanvas.width;
+      const h = snowCanvas.height;
+      const starCount = Math.min(130, Math.floor((w * h) / 11000));
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * (h * 0.65),
+        r: Math.random() * 1.8 + 0.4,
+        alpha: Math.random() * 0.8 + 0.2,
+        speed: Math.random() * 0.02 + 0.008,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const snowCount = Math.min(115, Math.floor(w / 11));
+      snowflakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.2 + 1.0,
+        speedY: Math.random() * 1.1 + 0.45,
+        sway: Math.random() * 0.8 + 0.2,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.65 + 0.25
+      }));
+    }
+
+    function burstSparks(x, y, count = 40) {
+      const colors = ['#ffe9a8', '#ffd166', '#ffffff', '#fb7185', '#34d399', '#93c5fd'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.2 + 1.8;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          r: Math.random() * 3.2 + 1.5,
+          color: colors[i % colors.length],
+          life: 1,
+          decay: Math.random() * 0.018 + 0.012
+        });
+      }
+    }
+
+    function animate() {
+      const w = snowCanvas.width;
+      const h = snowCanvas.height;
+
+      // Рисуем звезды и снег
+      sCtx.clearRect(0, 0, w, h);
+
+      for (const st of stars) {
+        st.phase += st.speed;
+        const a = st.alpha * (0.55 + 0.45 * Math.sin(st.phase));
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 248, 220, ${a})`;
+        sCtx.fill();
+      }
+
+      for (const f of snowflakes) {
+        f.y += f.speedY;
+        f.phase += 0.015;
+        f.x += Math.sin(f.phase) * f.sway;
+        if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+        if (f.x > w + 8) f.x = -8;
+        if (f.x < -8) f.x = w + 8;
+
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        sCtx.fill();
+      }
+
+      // Рисуем праздничные искорки
+      pCtx.clearRect(0, 0, w, h);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.08; // легкая гравитация
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        pCtx.globalAlpha = sp.life;
+        pCtx.fillStyle = sp.color;
+        pCtx.beginPath();
+        pCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+      pCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animate);
+    }
+
+    // Легкий параллакс на десктопе при движении мыши
+    window.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 768) return;
+      const dx = (e.clientX / window.innerWidth - 0.5) * -10;
+      const dy = (e.clientY / window.innerHeight - 0.5) * -6;
+      const scene = document.querySelector('.scene-container');
+      scene.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    });
+
+    window.addEventListener('resize', () => {
+      buildGarland();
+      resizeCanvases();
+    });
+
+    window.onload = function () {
+      buildGarland();
+      renderVillage();
+      resizeCanvases();
+      animate();
+    };
+  </script>
+</body>
+</html>
